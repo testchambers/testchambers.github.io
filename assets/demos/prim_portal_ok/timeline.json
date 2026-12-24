@@ -1,0 +1,120 @@
+{
+  "slug": "prim_portal_ok",
+  "category": "primitive",
+  "pair_group": "portals",
+  "outcome": "success",
+  "title": "Portals \u2014 Clean Linked Placement",
+  "subtitle": "shoot() aims directly at any 3D point on a portalable panel and refreshes bendy.portals immediately.",
+  "map_name": "workshop/925933608038984203/1528060246",
+  "map_label": "Light Bridge Chamber",
+  "obs_mode": "global",
+  "width": 1280,
+  "height": 720,
+  "duration": 1.517,
+  "video": "video.mp4",
+  "poster": "poster.webp",
+  "turns": [
+    {
+      "turn": 0,
+      "title": "shoot() onto unobstructed panels",
+      "code": "bendy.shoot(\"blue\", [896.0, 576.0, 576.0])\nbendy.shoot(\"orange\", [256.0, 0.0, 440.0])\nbendy.wait(15)\nprint(f\"linked={bendy.portals.blue.linked}\")",
+      "code_lines": [
+        "bendy.shoot(\"blue\", [896.0, 576.0, 576.0])",
+        "bendy.shoot(\"orange\", [256.0, 0.0, 440.0])",
+        "bendy.wait(15)",
+        "print(f\"linked={bendy.portals.blue.linked}\")"
+      ],
+      "stop_reason": "COMPLETED",
+      "stopped_at_line": null,
+      "error_detail": "",
+      "stdout": "linked=True",
+      "state_diff": "~ [7] prop_weighted_cube moved (465,1081,284) -> (501,1056,274)\n+ panel S5 wall center=(448,0,448) n=(0.0,1.0,0.0)\n+ panel S7 wall center=(128,128,448) n=(1.0,0.0,0.0)\nportal.blue: active=True linked=True @(896,577,573)\nportal.orange: active=True linked=True @(256,0,440)\n+ bridge[4.1(orange)] floor @(257,832,395)",
+      "turn_report_text": "Turn 1 | stop=COMPLETED\nLedger: actions=4 ticks=57 rollbacks=0/5 turns=1\nTrace:\n  shoot('blue', (896.0,576.0,576.0)) -> OK OK (blue at (896 577 573) residual=3.0u (helper)) [20t]\n  shoot('orange', (256.0,0.0,440.0)) -> OK OK (orange at (256 0 440) residual=0.1u) [20t]\n  wait(15) -> OK OK (waited 15 ticks) [15t]\nStdout:\n  linked=True\nState diff:\n  ~ [7] prop_weighted_cube moved (465,1081,284) -> (501,1056,274)\n  + panel S5 wall center=(448,0,448) n=(0.0,1.0,0.0)\n  + panel S7 wall center=(128,128,448) n=(1.0,0.0,0.0)\n  portal.blue: active=True linked=True @(896,577,573)\n  portal.orange: active=True linked=True @(256,0,440)\n  + bridge[4.1(orange)] floor @(257,832,395)\nFrames attached: final",
+      "ledger": {
+        "total_actions": 4,
+        "total_ticks": 57,
+        "rollbacks_used": 0,
+        "max_rollbacks": 5,
+        "total_turns": 1
+      },
+      "frames": [
+        {
+          "label": "final (auto)",
+          "src": "frames/t0_final.webp"
+        }
+      ],
+      "t_start": 0.0,
+      "t_end": 1.5,
+      "steps": [
+        {
+          "turn": 0,
+          "line": 1,
+          "code": "bendy.shoot(\"blue\", [896.0, 576.0, 576.0])",
+          "kind": "action",
+          "method": "shoot",
+          "args": "'blue', (896.0,576.0,576.0)",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "blue at (896 577 573) residual=3.0u (helper)",
+          "ticks": 20,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.2,
+          "t_end": 0.533
+        },
+        {
+          "turn": 0,
+          "line": 2,
+          "code": "bendy.shoot(\"orange\", [256.0, 0.0, 440.0])",
+          "kind": "action",
+          "method": "shoot",
+          "args": "'orange', (256.0,0.0,440.0)",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "orange at (256 0 440) residual=0.1u",
+          "ticks": 20,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.533,
+          "t_end": 0.9
+        },
+        {
+          "turn": 0,
+          "line": 3,
+          "code": "bendy.wait(15)",
+          "kind": "action",
+          "method": "wait",
+          "args": "15",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "waited 15 ticks",
+          "ticks": 15,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.9,
+          "t_end": 1.2
+        },
+        {
+          "turn": 0,
+          "line": 4,
+          "code": "print(f\"linked={bendy.portals.blue.linked}\")",
+          "kind": "compute",
+          "method": "python",
+          "args": "",
+          "ok": true,
+          "code_status": "FROZEN",
+          "detail": "world paused (0 ticks)",
+          "ticks": 0,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 1.2,
+          "t_end": 1.2
+        }
+      ]
+    }
+  ]
+}

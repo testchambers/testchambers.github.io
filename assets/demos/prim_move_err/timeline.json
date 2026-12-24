@@ -1,0 +1,102 @@
+{
+  "slug": "prim_move_err",
+  "category": "primitive",
+  "pair_group": "movement",
+  "outcome": "failure",
+  "title": "Navigation \u2014 Floating in Funnel (NOT_GROUND)",
+  "subtitle": "Calling goto() while suspended inside an excursion funnel fails fast with ActionError(NOT_GROUND).",
+  "map_name": "workshop/650003524254855359/1447706644",
+  "map_label": "Excursion Funnel Chamber",
+  "obs_mode": "global",
+  "width": 1280,
+  "height": 720,
+  "duration": 1.083,
+  "video": "video.mp4",
+  "poster": "poster.webp",
+  "turns": [
+    {
+      "turn": 0,
+      "title": "goto() while floating in funnel",
+      "code": "bendy.wait(25)  # floating inside excursion funnel\nprint(f\"in_funnel={bendy.me.in_funnel} on_ground={bendy.me.on_ground}\")\nbendy.goto([704.0, 800.0, 128.0])  # fails fast while floating!",
+      "code_lines": [
+        "bendy.wait(25)  # floating inside excursion funnel",
+        "print(f\"in_funnel={bendy.me.in_funnel} on_ground={bendy.me.on_ground}\")",
+        "bendy.goto([704.0, 800.0, 128.0])  # fails fast while floating!"
+      ],
+      "stop_reason": "ACTION_ERROR",
+      "stopped_at_line": 3,
+      "error_detail": "NOT_GROUND: floating in funnel",
+      "stdout": "in_funnel=True on_ground=False",
+      "state_diff": "player moved (445,697,177) -> (448,704,258) (82u)",
+      "turn_report_text": "Turn 1 | stop=ACTION_ERROR (line 3) | NOT_GROUND: floating in funnel\nLedger: actions=2 ticks=25 rollbacks=0/5 turns=1\nTrace:\n  wait(25) -> OK OK (waited 25 ticks) [25t]\n  goto((704.0,800.0,128.0)) -> ERR NOT_GROUND (floating in funnel) [0t]\nStdout:\n  in_funnel=True on_ground=False\nState diff:\n  player moved (445,697,177) -> (448,704,258) (82u)\nFrames attached: final",
+      "ledger": {
+        "total_actions": 2,
+        "total_ticks": 25,
+        "rollbacks_used": 0,
+        "max_rollbacks": 5,
+        "total_turns": 1
+      },
+      "frames": [
+        {
+          "label": "final (auto)",
+          "src": "frames/t0_final.webp"
+        }
+      ],
+      "t_start": 0.0,
+      "t_end": 1.067,
+      "steps": [
+        {
+          "turn": 0,
+          "line": 1,
+          "code": "bendy.wait(25)  # floating inside excursion funnel",
+          "kind": "action",
+          "method": "wait",
+          "args": "25",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "waited 25 ticks",
+          "ticks": 25,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.0,
+          "t_end": 0.6
+        },
+        {
+          "turn": 0,
+          "line": 2,
+          "code": "print(f\"in_funnel={bendy.me.in_funnel} on_ground={bendy.me.on_ground}\")",
+          "kind": "compute",
+          "method": "python",
+          "args": "",
+          "ok": true,
+          "code_status": "FROZEN",
+          "detail": "world paused (0 ticks)",
+          "ticks": 0,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.6,
+          "t_end": 0.6
+        },
+        {
+          "turn": 0,
+          "line": 3,
+          "code": "bendy.goto([704.0, 800.0, 128.0])  # fails fast while floating!",
+          "kind": "error",
+          "method": "goto",
+          "args": "[704.0, 800.0, 128.0]",
+          "ok": false,
+          "code_status": "NOT_GROUND",
+          "detail": "floating in funnel",
+          "ticks": 2,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.6,
+          "t_end": 0.633
+        }
+      ]
+    }
+  ]
+}

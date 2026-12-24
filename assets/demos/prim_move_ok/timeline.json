@@ -1,0 +1,120 @@
+{
+  "slug": "prim_move_ok",
+  "category": "primitive",
+  "pair_group": "movement",
+  "outcome": "success",
+  "title": "Navigation \u2014 Live Floor Routing",
+  "subtitle": "goto() floods walkable floor at 32u resolution and routes cleanly to the ledge.",
+  "map_name": "workshop/925933608038984203/1528060246",
+  "map_label": "Light Bridge Chamber",
+  "obs_mode": "global",
+  "width": 1280,
+  "height": 720,
+  "duration": 1.283,
+  "video": "video.mp4",
+  "poster": "poster.webp",
+  "turns": [
+    {
+      "turn": 0,
+      "title": "goto() to reachable ledge",
+      "code": "bridge = bendy.bridges[0]\nbendy.goto([448.0, 192.0, 384.0], reaim_on_stop=True)\nbendy.look_at(bridge.center)\nbendy.obs_ckpt(label=\"at_ledge\")",
+      "code_lines": [
+        "bridge = bendy.bridges[0]",
+        "bendy.goto([448.0, 192.0, 384.0], reaim_on_stop=True)",
+        "bendy.look_at(bridge.center)",
+        "bendy.obs_ckpt(label=\"at_ledge\")"
+      ],
+      "stop_reason": "COMPLETED",
+      "stopped_at_line": null,
+      "error_detail": "",
+      "stdout": "",
+      "state_diff": "player moved (467,132,384) -> (463,198,384) (67u)\n~ [7] prop_weighted_cube moved (449,1087,636) -> (450,1086,276)",
+      "turn_report_text": "Turn 1 | stop=COMPLETED\nLedger: actions=3 ticks=44 rollbacks=0/5 turns=1\nTrace:\n  goto((448.0,192.0,384.0)) -> OK OK (dist=16u) [41t]\n  look_at((447.9,576.0,528.0)) -> OK OK (pitch=-11.9 yaw=92.2) [1t]\nCheckpoints:\n  [at_ledge @t1188 [frame]]\n    tick=1188 pos=(462.8,198.0,384.0) eye=(462.8,198.0,448.0) yaw=92.2 pitch=-11.9 health=100 held=None\n    player moved (467,132,384) -> (463,198,384) (67u)\n    ~ [7] prop_weighted_cube moved (449,1087,636) -> (450,1086,276)\nState diff:\n  player moved (467,132,384) -> (463,198,384) (67u)\n  ~ [7] prop_weighted_cube moved (449,1087,636) -> (450,1086,276)\nFrames attached: at_ledge",
+      "ledger": {
+        "total_actions": 3,
+        "total_ticks": 44,
+        "rollbacks_used": 0,
+        "max_rollbacks": 5,
+        "total_turns": 1
+      },
+      "frames": [
+        {
+          "label": "at_ledge",
+          "src": "frames/t0_c00_at_ledge.webp"
+        }
+      ],
+      "t_start": 0.0,
+      "t_end": 1.267,
+      "steps": [
+        {
+          "turn": 0,
+          "line": 1,
+          "code": "bridge = bendy.bridges[0]",
+          "kind": "compute",
+          "method": "python",
+          "args": "",
+          "ok": true,
+          "code_status": "FROZEN",
+          "detail": "world paused (0 ticks)",
+          "ticks": 0,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.167,
+          "t_end": 0.167
+        },
+        {
+          "turn": 0,
+          "line": 2,
+          "code": "bendy.goto([448.0, 192.0, 384.0], reaim_on_stop=True)",
+          "kind": "action",
+          "method": "goto",
+          "args": "(448.0,192.0,384.0)",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "dist=16u",
+          "ticks": 41,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.167,
+          "t_end": 0.9
+        },
+        {
+          "turn": 0,
+          "line": 3,
+          "code": "bendy.look_at(bridge.center)",
+          "kind": "action",
+          "method": "look_at",
+          "args": "(447.9,576.0,528.0)",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "pitch=-11.9 yaw=92.2",
+          "ticks": 1,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.9,
+          "t_end": 0.933
+        },
+        {
+          "turn": 0,
+          "line": 4,
+          "code": "bendy.obs_ckpt(label=\"at_ledge\")",
+          "kind": "ckpt",
+          "method": "obs_ckpt",
+          "args": "label='at_ledge'",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "",
+          "ticks": 2,
+          "ckpt_label": "at_ledge",
+          "ckpt_text": "tick=1188 pos=(462.8,198.0,384.0) eye=(462.8,198.0,448.0) yaw=92.2 pitch=-11.9 health=100 held=None\nplayer moved (467,132,384) -> (463,198,384) (67u)\n~ [7] prop_weighted_cube moved (449,1087,636) -> (450,1086,276)",
+          "ckpt_img": "frames/t0_c00_at_ledge.webp",
+          "t_start": 0.933,
+          "t_end": 0.967
+        }
+      ]
+    }
+  ]
+}

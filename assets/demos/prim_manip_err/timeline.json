@@ -1,0 +1,102 @@
+{
+  "slug": "prim_manip_err",
+  "category": "primitive",
+  "pair_group": "manipulation",
+  "outcome": "failure",
+  "title": "Manipulation \u2014 Out of Reach (OUT_OF_REACH)",
+  "subtitle": "Calling grab() beyond the 96u reach fails immediately in 0 ticks with exact distance diagnostics.",
+  "map_name": "workshop/17093866141393312246/1782237070",
+  "map_label": "Dual-Role Laser",
+  "obs_mode": "global",
+  "width": 1280,
+  "height": 720,
+  "duration": 0.783,
+  "video": "video.mp4",
+  "poster": "poster.webp",
+  "turns": [
+    {
+      "turn": 0,
+      "title": "grab() from across the room",
+      "code": "cube = bendy.entities.first(cls=\"prop_weighted_cube\")\nbendy.look_at(cube.pos)\nbendy.grab(cube)  # 750u away (> 96u limit)",
+      "code_lines": [
+        "cube = bendy.entities.first(cls=\"prop_weighted_cube\")",
+        "bendy.look_at(cube.pos)",
+        "bendy.grab(cube)  # 750u away (> 96u limit)"
+      ],
+      "stop_reason": "ACTION_ERROR",
+      "stopped_at_line": 3,
+      "error_detail": "OUT_OF_REACH: mark 9 757u away (max 96u)",
+      "stdout": "",
+      "state_diff": "(no state change)",
+      "turn_report_text": "Turn 1 | stop=ACTION_ERROR (line 3) | OUT_OF_REACH: mark 9 757u away (max 96u)\nLedger: actions=3 ticks=3 rollbacks=0/5 turns=1\nTrace:\n  look_at((959.5,63.9,18.5)) -> OK OK (pitch=3.5 yaw=-5.6) [1t]\n  grab(9) -> ERR OUT_OF_REACH (mark 9 757u away (max 96u)) [0t]\nState diff:\n  (no state change)\nFrames attached: final",
+      "ledger": {
+        "total_actions": 3,
+        "total_ticks": 3,
+        "rollbacks_used": 0,
+        "max_rollbacks": 5,
+        "total_turns": 1
+      },
+      "frames": [
+        {
+          "label": "final (auto)",
+          "src": "frames/t0_final.webp"
+        }
+      ],
+      "t_start": 0.0,
+      "t_end": 0.767,
+      "steps": [
+        {
+          "turn": 0,
+          "line": 1,
+          "code": "cube = bendy.entities.first(cls=\"prop_weighted_cube\")",
+          "kind": "compute",
+          "method": "python",
+          "args": "",
+          "ok": true,
+          "code_status": "FROZEN",
+          "detail": "world paused (0 ticks)",
+          "ticks": 0,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.267,
+          "t_end": 0.267
+        },
+        {
+          "turn": 0,
+          "line": 2,
+          "code": "bendy.look_at(cube.pos)",
+          "kind": "action",
+          "method": "look_at",
+          "args": "(959.5,63.9,18.5)",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "pitch=3.5 yaw=-5.6",
+          "ticks": 1,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.267,
+          "t_end": 0.3
+        },
+        {
+          "turn": 0,
+          "line": 3,
+          "code": "bendy.grab(cube)  # 750u away (> 96u limit)",
+          "kind": "error",
+          "method": "grab",
+          "args": "Entity(mark=9, cls='prop_weighted_cube', name='cube101118-cube', pos=array([9...",
+          "ok": false,
+          "code_status": "OUT_OF_REACH",
+          "detail": "mark 9 757u away (max 96u)",
+          "ticks": 2,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.3,
+          "t_end": 0.333
+        }
+      ]
+    }
+  ]
+}

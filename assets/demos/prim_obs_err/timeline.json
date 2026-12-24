@@ -1,0 +1,103 @@
+{
+  "slug": "prim_obs_err",
+  "category": "primitive",
+  "pair_group": "observation",
+  "outcome": "failure",
+  "title": "Observation \u2014 Outside Camera Frustum (out_of_fov)",
+  "subtitle": "Raycasts are strictly camera-FOV-gated: probing behind the camera returns out_of_fov=True without leaking geometry.",
+  "map_name": "workshop/797611191256573720/1553906433",
+  "map_label": "Glass & Grating Surfaces",
+  "obs_mode": "egocentric",
+  "width": 1280,
+  "height": 720,
+  "duration": 0.683,
+  "video": "video.mp4",
+  "poster": "poster.webp",
+  "turns": [
+    {
+      "turn": 0,
+      "title": "raycast() behind camera FOV",
+      "code": "# Facing yaw=180 deg, probing yaw=0 deg (directly behind)\nhit = bendy.raycast(0.0, 0.0)\nprint(f\"hit={hit.hit} out_of_fov={hit.out_of_fov}\")\nbendy.obs_ckpt(label=\"facing_away\")",
+      "code_lines": [
+        "# Facing yaw=180 deg, probing yaw=0 deg (directly behind)",
+        "hit = bendy.raycast(0.0, 0.0)",
+        "print(f\"hit={hit.hit} out_of_fov={hit.out_of_fov}\")",
+        "bendy.obs_ckpt(label=\"facing_away\")"
+      ],
+      "stop_reason": "COMPLETED",
+      "stopped_at_line": null,
+      "error_detail": "",
+      "stdout": "hit=False out_of_fov=True",
+      "state_diff": "(no state change)",
+      "turn_report_text": "Turn 1 | stop=COMPLETED\nLedger: actions=1 ticks=2 rollbacks=0/5 turns=1\nTrace:\n  raycast(yaw=0.0, pitch=0.0) -> ERR OUT_OF_FOV (out_of_fov) [0t]\nCheckpoints:\n  [facing_away @t1378 [frame]]\n    tick=1378 pos=(564.7,589.0,256.0) eye=(564.7,589.0,320.0) yaw=180.0 pitch=0.0 health=100 held=None\nStdout:\n  hit=False out_of_fov=True\nState diff:\n  (no state change)\nFrames attached: facing_away",
+      "ledger": {
+        "total_actions": 1,
+        "total_ticks": 2,
+        "rollbacks_used": 0,
+        "max_rollbacks": 5,
+        "total_turns": 1
+      },
+      "frames": [
+        {
+          "label": "facing_away",
+          "src": "frames/t0_c00_facing_away.webp"
+        }
+      ],
+      "t_start": 0.0,
+      "t_end": 0.667,
+      "steps": [
+        {
+          "turn": 0,
+          "line": 2,
+          "code": "hit = bendy.raycast(0.0, 0.0)",
+          "kind": "error",
+          "method": "raycast",
+          "args": "yaw=0.0, pitch=0.0",
+          "ok": true,
+          "code_status": "OUT_OF_FOV",
+          "detail": "out_of_fov=True",
+          "ticks": 0,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.2,
+          "t_end": 0.2
+        },
+        {
+          "turn": 0,
+          "line": 3,
+          "code": "print(f\"hit={hit.hit} out_of_fov={hit.out_of_fov}\")",
+          "kind": "compute",
+          "method": "python",
+          "args": "",
+          "ok": true,
+          "code_status": "FROZEN",
+          "detail": "world paused (0 ticks)",
+          "ticks": 0,
+          "ckpt_label": "",
+          "ckpt_text": "",
+          "ckpt_img": null,
+          "t_start": 0.2,
+          "t_end": 0.2
+        },
+        {
+          "turn": 0,
+          "line": 4,
+          "code": "bendy.obs_ckpt(label=\"facing_away\")",
+          "kind": "ckpt",
+          "method": "obs_ckpt",
+          "args": "label='facing_away'",
+          "ok": true,
+          "code_status": "OK",
+          "detail": "",
+          "ticks": 2,
+          "ckpt_label": "facing_away",
+          "ckpt_text": "tick=1378 pos=(564.7,589.0,256.0) eye=(564.7,589.0,320.0) yaw=180.0 pitch=0.0 health=100 held=None",
+          "ckpt_img": "frames/t0_c00_facing_away.webp",
+          "t_start": 0.2,
+          "t_end": 0.233
+        }
+      ]
+    }
+  ]
+}

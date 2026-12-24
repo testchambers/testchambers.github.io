@@ -7,3 +7,4 @@ contributing/.cache/
 __pycache__/
 *.pyc
 data/sample_preview.json
+.demo_masters/
