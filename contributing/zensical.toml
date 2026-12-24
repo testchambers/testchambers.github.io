@@ -17,6 +17,7 @@ extra_css = ["stylesheets/aperture.css"]
 
 [project.theme]
 variant = "modern"
+custom_dir = "overrides"
 language = "en"
 logo = "assets/logo.svg"
 favicon = "assets/logo.svg"
