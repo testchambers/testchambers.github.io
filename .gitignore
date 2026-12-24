@@ -1,0 +1,9 @@
+_site/
+benchmark/site/
+benchmark/.cache/
+contributing/site/
+contributing/.cache/
+.cache/
+__pycache__/
+*.pyc
+data/sample_preview.json

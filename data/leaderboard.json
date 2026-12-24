@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "suite_id": "suite_v1",
+  "status": "awaiting_data",
+  "generated_utc": "2026-12-24T04:55:21Z",
+  "protocol": {
+    "time_cap_s": 1800,
+    "dual_thresholds_s": [
+      1200,
+      1800
+    ],
+    "bootstrap_resamples": 2000,
+    "gate_excluded_from_scored": true,
+    "bonus_excluded_from_scored": true,
+    "give_ups_right_censored_at_cap": true
+  },
+  "suite": {
+    "gate_count": 1,
+    "scored_count": 11,
+    "bonus_count": 1,
+    "chambers": [
+      {
+        "code": "c00",
+        "id": "3750451721",
+        "title": "Dual-Role Laser",
+        "tier": "Gate",
+        "role": "gate",
+        "block": null
+      },
+      {
+        "code": "c01",
+        "id": "885607481",
+        "title": "Reiteration",
+        "tier": "Easy",
+        "role": "scored",
+        "block": "A"
+      },
+      {
+        "code": "c02",
+        "id": "68466161",
+        "title": "Some Logic Required",
+        "tier": "Easy",
+        "role": "scored",
+        "block": "B"
+      },
+      {
+        "code": "c03",
+        "id": "68457918",
+        "title": "Gate",
+        "tier": "Medium",
+        "role": "scored",
+        "block": "A"
+      },
+      {
+        "code": "c04",
+        "id": "129438766",
+        "title": "No Elements 01: Intro",
+        "tier": "Medium",
+        "role": "scored",
+        "block": "A"
+      },
+      {
+        "code": "c05",
+        "id": "129438874",
+        "title": "No Elements 03: Build",
+        "tier": "Medium",
+        "role": "scored",
+        "block": "B"
+      },
+      {
+        "code": "c06",
+        "id": "68459208",
+        "title": "Simplified",
+        "tier": "Medium",
+        "role": "scored",
+        "block": "B"
+      },
+      {
+        "code": "c07",
+        "id": "103109678",
+        "title": "Azorae's Pinpoint",
+        "tier": "Hard-Tricky",
+        "role": "scored",
+        "block": "A"
+      },
+      {
+        "code": "c08",
+        "id": "1349853768",
+        "title": "Azorae's Stride",
+        "tier": "Hard-Tricky",
+        "role": "scored",
+        "block": "B"
+      },
+      {
+        "code": "c09",
+        "id": "1860304337",
+        "title": "Paradigm",
+        "tier": "Hard-Tricky",
+        "role": "scored",
+        "block": "B"
+      },
+      {
+        "code": "c10",
+        "id": "1985844780",
+        "title": "Reliquiae #1",
+        "tier": "Hard-Large",
+        "role": "scored",
+        "block": "A"
+      },
+      {
+        "code": "c11",
+        "id": "2004870001",
+        "title": "Reliquiae #4",
+        "tier": "Hard-Large",
+        "role": "scored",
+        "block": "B"
+      },
+      {
+        "code": "c12",
+        "id": "2057494469",
+        "title": "Reliquiae #11",
+        "tier": "Hard-Tricky",
+        "role": "bonus",
+        "block": null
+      }
+    ]
+  },
+  "human_cohorts": [],
+  "human_appendix": [],
+  "ai_models": []
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TestChambers: Portal 2 Spatial Reasoning Benchmark</title>
+  <meta name="description" content="How well can AI agents play Portal 2? A 3D spatial reasoning benchmark built on the TestChamber Python harness.">
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/landing.css">
+</head>
+<body>
+  <main id="top" class="reel">
+
+    <!-- ======================================================================
+         SCENE 1 — OPENING: GIANT 8-BLADE SPINNING FAN (516883.55 GHz by Wii2)
+         ====================================================================== -->
+    <section class="scene scene--hero" data-scene="hero" aria-labelledby="hero-title">
+      <div class="stage" data-pos-desktop="50 50" data-pos-mobile="48 36">
+        <img class="stage__plate" src="./assets/scenes/scene_01_fan_bg.webp" alt="Subterranean Portal 2 chamber under a giant ceiling exhaust fan with red laser and glowing cyan indicator lights" width="1920" height="1080" fetchpriority="high">
+        <!-- Real photographed 8-blade Source fan rotor locked to exact cavity ellipse -->
+        <div class="fan-cavity-clip" id="fan-cavity-clip" aria-hidden="true">
+          <div class="fan-rotor-plane" id="fan-rotor-plane">
+            <img class="fan-rotor-img" id="fan-rotor-img" src="./assets/scenes/fan_rotor.webp" alt="" width="640" height="640">
+          </div>
+        </div>
+        <!-- Real photographed 3D bolted hub cylinder sitting in front of blade roots -->
+        <img class="fan-hub-cap" id="fan-hub-cap" src="./assets/scenes/fan_hub.webp" alt="" width="160" height="160" aria-hidden="true">
+        <div class="stage__scrim stage__scrim--hero" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-overlay">
+        <h1 id="hero-title" class="hero-title">TestChambers</h1>
+        <p class="hero-question">How well can AI agents play Portal 2?</p>
+        <nav class="hero-nav" aria-label="Primary sections">
+          <a href="/benchmark/">Benchmark</a>
+          <a href="/TestChamber/">TestChamber</a>
+          <a href="/ObservationRoom/">Observation Room</a>
+          <a href="/leaderboard/">Leaderboard</a>
+          <a href="/contributing/">Contributing</a>
+        </nav>
+      </div>
+
+      <a class="scroll-cue" id="scroll-cue" href="#scene-benchmark">
+        <span>Scroll down ↓</span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 2 — THE BENCHMARK & LEADERBOARD
+         Perspective-pinned via exact 4-corner matrix3d() onto the matte dark wall
+         above the 3 Sentry Turrets & cyan antlines (Stages of Science Map 6, AxoLabs)
+         ====================================================================== -->
+    <section id="scene-benchmark" class="scene scene--wall" data-scene="benchmark" aria-labelledby="bench-heading">
+      <div class="stage" data-pos-desktop="50 50" data-pos-mobile="71 50">
+        <img class="stage__plate" src="./assets/scenes/scene_02_benchmark.webp" alt="Dark tiled Portal 2 chamber with frosted observation glass on the left, three sentry turrets and cyan antlines below, and an exit door on the right" width="1920" height="1080" loading="lazy">
+        <div class="stage__scrim stage__scrim--mobile" aria-hidden="true"></div>
+
+        <!-- Perspective-pinned DOM wall projection (auto-unwarps cleanly on mobile) -->
+        <div
+          class="wall-projection wall-projection--benchmark"
+          data-wall-w="540"
+          data-wall-h="310"
+          data-quad="0.195,0.125 0.525,0.205 0.525,0.478 0.195,0.482"
+        >
+          <h2 id="bench-heading" class="wall-title">The Benchmark</h2>
+          <p class="wall-copy">
+            A 3D spatial reasoning benchmark built on community Portal 2 chambers. Perception and motor control are handled by the harness so puzzle reasoning can be cleanly tested in isolation.
+          </p>
+          <div class="wall-actions">
+            <a class="wall-link wall-link--primary" href="/benchmark/">Read the benchmark →</a>
+            <a class="wall-link" href="/leaderboard/">Leaderboard →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 3 — TESTCHAMBER
+         Clean flat typography anchored on the smooth dark floor stage of the
+         hidden cutaway chamber (516883.55 GHz by Wii2)
+         ====================================================================== -->
+    <section id="scene-testchamber" class="scene scene--wall" data-scene="testchamber" aria-labelledby="tc-heading">
+      <div class="stage" data-pos-desktop="50 50" data-pos-mobile="35 50">
+        <img class="stage__plate" src="./assets/scenes/scene_03_testchamber.webp" alt="Behind-the-scenes cutaway Portal 2 test chamber with glowing teal exit door, stadium lights behind wire mesh, and a dark tiled floor stage" width="1920" height="1080" loading="lazy">
+        <div class="stage__scrim stage__scrim--mobile" aria-hidden="true"></div>
+
+        <!-- Crisp flat copy anchored cleanly onto the smooth matte dark floor stage -->
+        <div class="anchor-copy anchor-copy--testchamber" data-anchor-box="0.455,0.685,0.315">
+          <h2 id="tc-heading" class="wall-title">TestChamber</h2>
+          <p class="wall-copy">
+            A Python harness for AI agents to play Portal 2, with exact 3D state, high-level actions, and save-state rollbacks.
+          </p>
+          <div class="wall-actions">
+            <a class="wall-link wall-link--primary" href="/TestChamber/">Explore TestChamber →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 4 — OBSERVATION ROOM
+         Anchored across the clean dark slate rock canvas right beside the two
+         stacked frosted Observation Room windows & yellow crane (516883.55 GHz)
+         ====================================================================== -->
+    <section id="scene-observation" class="scene scene--obs" data-scene="observation" aria-labelledby="obs-heading">
+      <div class="stage" data-pos-desktop="50 50" data-pos-mobile="34 56">
+        <img class="stage__plate" src="./assets/scenes/scene_04_obsroom.webp" alt="Two stacked glowing frosted observation room windows under a steel catwalk beside a dark cavern rock wall and yellow vertical crane" width="1920" height="1080" loading="lazy">
+        <div class="stage__scrim stage__scrim--obs" aria-hidden="true"></div>
+
+        <!-- Clean architectural copy anchored directly on the dark slate cavern face -->
+        <div class="obs-rock-copy" id="obs-rock-copy" data-anchor-box="0.515,0.34,0.285">
+          <h2 id="obs-heading" class="wall-title">Observation Room</h2>
+          <p class="wall-copy">
+            A Portal 2 sourcemod for recording human playthroughs on Steam, giving the benchmark a real human baseline.
+          </p>
+          <div class="wall-actions">
+            <a class="wall-link wall-link--primary" href="/ObservationRoom/">Join the human study →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 5 — FINALE: SUSPENDED GEODESIC ENRICHMENT SPHERE (516883.55 GHz)
+         Clean consolidated directory + Contributing + Mapmaker Credits
+         ====================================================================== -->
+    <section id="scene-finale" class="scene scene--finale" data-scene="finale" aria-labelledby="finale-heading">
+      <div class="stage" data-pos-desktop="50 42" data-pos-mobile="50 32">
+        <img class="stage__plate" src="./assets/scenes/scene_05_sphere.webp" alt="Colossal weathered geodesic enrichment sphere suspended on struts in subterranean fog" width="1920" height="1080" loading="lazy">
+        <div class="stage__scrim stage__scrim--finale" aria-hidden="true"></div>
+      </div>
+
+      <footer class="finale-shell">
+        <div class="finale-panel">
+          <div class="finale-head">
+            <div>
+              <h2 id="finale-heading" class="finale-title">Built in the open</h2>
+              <p class="finale-sub">C++ engine plugin, Python harness, and Portal 2 sourcemod.</p>
+            </div>
+            <a class="wall-link wall-link--primary" href="/contributing/">Contributing →</a>
+          </div>
+
+          <nav class="finale-grid" aria-label="All project pages">
+            <a href="/benchmark/">
+              <span class="fg-name">Benchmark</span>
+              <span class="fg-desc">Puzzle suite, rules &amp; metrics</span>
+            </a>
+            <a href="/TestChamber/">
+              <span class="fg-name">TestChamber</span>
+              <span class="fg-desc">Python harness for AI agents</span>
+            </a>
+            <a href="/ObservationRoom/">
+              <span class="fg-name">Observation Room</span>
+              <span class="fg-desc">Sourcemod for human baselines</span>
+            </a>
+            <a href="/leaderboard/">
+              <span class="fg-name">Leaderboard</span>
+              <span class="fg-desc">AI scores &amp; human baselines</span>
+            </a>
+          </nav>
+
+          <div class="finale-credits">
+            <span>
+              Captured in Portal 2 featuring community maps <em>516883.55 GHz</em> (Wii2) and <em>Stages of Science</em> (AxoLabs). Not affiliated with Valve Corporation.
+            </span>
+            <a class="back-top" href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="./assets/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Aperture Science Blueprint Theme — Zensical (modern variant)
+   - Blueprint mode (slate): Deep midnight Prussian navy + chalk white & grey
+   - Paper mode (default):   Archival paper + carbon black + deep navy ink
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bp-display: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bp-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bp-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --md-text-font: "Inter";
+  --md-code-font: "JetBrains Mono";
+}
+
+/* ---------- LIGHT: Archival Paper (White + Black + Deep Space Navy) ---------- */
+[data-md-color-scheme="default"] {
+  --md-hue: 215deg;
+  --color-foreground: 13 18 24;
+  --color-background: 255 255 255;
+  --color-background-subtle: 243 245 248;
+  --color-backdrop: 244 245 242;
+
+  --md-default-fg-color: #0d1218;
+  --md-default-fg-color--light: #445263;
+  --md-default-fg-color--lighter: #6f7f91;
+  --md-default-fg-color--lightest: #d2dae4;
+
+  --md-default-bg-color: #ffffff;
+  --md-default-bg-color--light: rgba(255, 255, 255, 0.9);
+  --md-default-bg-color--lighter: rgba(255, 255, 255, 0.6);
+  --md-default-bg-color--lightest: rgba(255, 255, 255, 0.16);
+
+  --md-primary-fg-color: #07172b;
+  --md-primary-fg-color--light: #102b4c;
+  --md-primary-fg-color--dark: #030b16;
+  --md-primary-bg-color: #ffffff;
+
+  --md-accent-fg-color: #07172b;
+  --md-accent-fg-color--transparent: rgba(7, 23, 43, 0.08);
+
+  --md-typeset-color: #161d26;
+  --md-typeset-a-color: #07172b;
+  --md-code-fg-color: #0a1b30;
+  --md-code-bg-color: #f1f4f7;
+  --md-code-hl-color: rgba(7, 23, 43, 0.09);
+
+  --md-typeset-table-color: #cfd8e3;
+  --md-typeset-table-color--light: #f6f8fa;
+  --md-admonition-bg-color: #f5f7fa;
+  --md-footer-bg-color: #eef1f4;
+  --md-footer-bg-color--dark: #e3e8ee;
+
+  --bp-line: #ccd5e0;
+  --bp-line-strong: #07172b;
+  --bp-surface-alt: #f1f4f8;
+  --bp-grid-minor: rgba(7, 23, 43, 0.032);
+  --bp-grid-major: rgba(7, 23, 43, 0.068);
+  --bp-btn-bg: #07172b;
+  --bp-btn-fg: #ffffff;
+  --bp-btn-hover: #030b16;
+  --bp-btn2-bg: #ffffff;
+  --bp-btn2-fg: #0d1218;
+  --bp-btn2-border: #b0becf;
+}
+
+/* ---------- DARK: Deep-Space Blueprint (Abyssal Space Navy + White & Grey) ---------- */
+[data-md-color-scheme="slate"] {
+  --md-hue: 215deg;
+  --color-foreground: 240 245 250;
+  --color-background: 7 18 34;
+  --color-background-subtle: 11 26 48;
+  --color-backdrop: 3 9 18;
+
+  --md-default-fg-color: #f0f5fa;
+  --md-default-fg-color--light: #a6bcd4;
+  --md-default-fg-color--lighter: #6d87a4;
+  --md-default-fg-color--lightest: rgba(205, 224, 245, 0.12);
+
+  --md-default-bg-color: #071222;
+  --md-default-bg-color--light: rgba(7, 18, 34, 0.92);
+  --md-default-bg-color--lighter: rgba(7, 18, 34, 0.65);
+  --md-default-bg-color--lightest: rgba(7, 18, 34, 0.18);
+
+  --md-primary-fg-color: #edf3fa;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #bfd3e8;
+  --md-primary-bg-color: #030912;
+
+  --md-accent-fg-color: #d2e2f2;
+  --md-accent-fg-color--transparent: rgba(240, 245, 250, 0.08);
+
+  --md-typeset-color: #e2ecf6;
+  --md-typeset-a-color: #ffffff;
+  --md-code-fg-color: #dbe7f4;
+  --md-code-bg-color: #02070f;
+  --md-code-hl-color: rgba(240, 245, 250, 0.1);
+
+  --md-typeset-table-color: rgba(205, 224, 245, 0.17);
+  --md-typeset-table-color--light: rgba(255, 255, 255, 0.02);
+  --md-admonition-bg-color: #09172b;
+  --md-footer-bg-color: #030912;
+  --md-footer-bg-color--dark: #02060c;
+
+  --bp-line: rgba(205, 224, 245, 0.17);
+  --bp-line-strong: rgba(240, 245, 250, 0.58);
+  --bp-surface-alt: #0b1a30;
+  --bp-grid-minor: rgba(195, 222, 250, 0.042);
+  --bp-grid-major: rgba(195, 222, 250, 0.088);
+  --bp-btn-bg: #f0f5fa;
+  --bp-btn-fg: #030912;
+  --bp-btn-hover: #ffffff;
+  --bp-btn2-bg: transparent;
+  --bp-btn2-fg: #f0f5fa;
+  --bp-btn2-border: rgba(240, 245, 250, 0.36);
+}
+
+/* ---------- Subtle Blueprint Graph Backdrop ---------- */
+body {
+  font-family: var(--bp-body);
+  background-image:
+    linear-gradient(to right, var(--bp-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid-major) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+  background-attachment: fixed;
+}
+
+/* ---------- Header & Navigation ---------- */
+.md-header {
+  border-bottom: 1px solid var(--bp-line);
+  box-shadow: none !important;
+}
+
+.md-header__title {
+  font-family: var(--bp-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.md-source__facts {
+  display: none !important;
+}
+
+[data-md-color-scheme="slate"] .md-header__button.md-logo img,
+[data-md-color-scheme="slate"] .md-nav__button.md-logo img {
+  filter: brightness(0) invert(0.95);
+}
+
+.md-nav__link[href="https://testchambers.github.io/"] {
+  font-family: var(--bp-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+  padding: 0.4rem 0.65rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--bp-line);
+  border-radius: 2px;
+  background: var(--bp-surface-alt);
+}
+
+.md-nav__link[href="https://testchambers.github.io/"]:hover {
+  border-color: var(--bp-line-strong);
+}
+
+.md-nav__link--active {
+  border-radius: 2px !important;
+  font-weight: 600;
+}
+
+/* ---------- Typography ---------- */
+.md-typeset {
+  font-family: var(--bp-body);
+  font-size: 0.96rem;
+  line-height: 1.68;
+}
+
+.md-typeset h1 {
+  font-family: var(--bp-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--md-default-fg-color);
+  border-bottom: 1.5px solid var(--bp-line-strong);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.md-typeset h2 {
+  font-family: var(--bp-display);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--md-default-fg-color);
+  border-bottom: 1px solid var(--bp-line);
+  padding-bottom: 0.28rem;
+  margin-top: 2.1rem;
+}
+
+.md-typeset h3 {
+  font-family: var(--bp-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .bp-lead {
+  font-family: var(--bp-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--md-default-fg-color--light);
+  margin: 0 0 1.35rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset a:not(.bp-button) {
+  color: #e8f1fa;
+  text-decoration: underline;
+  text-decoration-color: rgba(241, 245, 250, 0.42);
+  text-underline-offset: 3px;
+}
+
+[data-md-color-scheme="slate"] .md-typeset a:not(.bp-button):hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
+/* ---------- Tables, Code, Callouts ---------- */
+.md-typeset pre > code,
+.md-typeset .highlight,
+.md-typeset .admonition,
+.md-typeset details,
+.md-typeset table:not([class]),
+.md-search__form {
+  border-radius: 2px !important;
+}
+
+.md-typeset code {
+  font-family: var(--bp-mono);
+  font-size: 0.85em;
+  border-radius: 2px;
+  border: 1px solid var(--bp-line);
+  padding: 0.06em 0.34em;
+}
+
+.md-typeset pre > code {
+  border: 1px solid var(--bp-line);
+  padding: 0.9em 1.1em;
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--bp-line);
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset table:not([class]) th {
+  font-family: var(--bp-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: var(--bp-surface-alt);
+  border-bottom: 1px solid var(--bp-line);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--bp-line);
+}
+
+.md-typeset table:not([class]) td:first-child code {
+  white-space: nowrap;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--bp-line);
+  border-left: 3px solid var(--bp-line-strong);
+  box-shadow: none !important;
+  background-color: var(--md-admonition-bg-color);
+}
+
+.md-typeset kbd {
+  font-family: var(--bp-body);
+  font-weight: 500;
+  font-size: 0.82em;
+  border-radius: 3px;
+  box-shadow: none;
+  border: 1px solid var(--bp-line);
+  background: var(--bp-surface-alt);
+  padding: 0.1em 0.45em;
+}
+
+.md-typeset .bp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.1rem 0 1.35rem;
+}
+
+.md-typeset .bp-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.58rem 1.15rem;
+  border-radius: 2px;
+  font-family: var(--bp-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  background: var(--bp-btn-bg);
+  color: var(--bp-btn-fg) !important;
+  border: 1px solid var(--bp-btn-bg);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.md-typeset .bp-button:hover {
+  background: var(--bp-btn-hover);
+  border-color: var(--bp-btn-hover);
+}
+
+.md-typeset .bp-button--secondary {
+  background: var(--bp-btn2-bg);
+  color: var(--bp-btn2-fg) !important;
+  border: 1px solid var(--bp-btn2-border);
+}
+
+.md-typeset .bp-button--secondary:hover {
+  border-color: var(--bp-line-strong);
+  background: var(--bp-surface-alt);
+}

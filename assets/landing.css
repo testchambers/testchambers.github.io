@@ -1,0 +1,594 @@
+/* ============================================================================
+   TestChambers — Real Portal 2 Source Plates + Matrix3d Wall Projection
+   Zero monospace UI, zero fake 2D canvas cartoons, responsive mobile reframing.
+   ============================================================================ */
+
+:root {
+  --bg: #0c1014;
+  --ink: #f1f5f7;
+  --ink-soft: #cfd9e0;
+  --ink-muted: #98a8b5;
+  --cyan: #6bdbd2;
+  --amber: #e2c55a;
+  --font-display: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.reel {
+  width: 100%;
+}
+
+/* ============================================================================
+   SCENE & FULL-BLEED SOURCE STAGE
+   ============================================================================ */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.scene + .scene {
+  border-top: 1px solid rgba(200, 218, 232, 0.1);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stage__plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Subtle atmospheric edge vignette so adjacent scenes breathe cleanly */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(8, 12, 16, 0.36) 0%, transparent 14%, transparent 86%, rgba(8, 12, 16, 0.48) 100%);
+  z-index: 2;
+}
+
+.stage__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============================================================================
+   SCENE 1 — OPENING: REAL SPINNING 8-BLADE SOURCE ENGINE CEILING FAN
+   ============================================================================ */
+.fan-cavity-clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.fan-rotor-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.fan-rotor-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.fan-hub-cap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.stage__scrim--hero {
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 56%, rgba(9, 14, 19, 0.72) 0%, rgba(9, 14, 19, 0.32) 55%, transparent 100%),
+    linear-gradient(to top, rgba(9, 14, 19, 0.72) 0%, rgba(9, 14, 19, 0.22) 42%, transparent 70%);
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 0 1.5rem clamp(10.5rem, 24vh, 16.5rem);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 7.4vw, 5.6rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: #f6f9fa;
+  text-shadow: 0 8px 36px rgba(4, 8, 12, 0.92);
+}
+
+.hero-question {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  color: #dde7ee;
+  text-shadow: 0 3px 20px rgba(4, 8, 12, 0.95);
+}
+
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.55rem;
+  margin-top: 1.8rem;
+}
+
+.hero-nav a {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #e4edf2;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(228, 237, 242, 0.36);
+  text-shadow: 0 2px 14px rgba(4, 8, 12, 0.95);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.hero-nav a:hover,
+.hero-nav a:focus-visible {
+  color: #ffffff;
+  border-color: var(--cyan);
+  outline: none;
+}
+
+/* Scroll cue vanishes immediately once user scrolls */
+.scroll-cue {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(230, 239, 244, 0.86);
+  text-shadow: 0 2px 14px rgba(4, 8, 12, 0.95);
+  transition: opacity 220ms ease, transform 220ms ease, color 140ms ease;
+}
+
+.scroll-cue:hover {
+  color: #ffffff;
+}
+
+.scroll-cue.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+}
+
+/* ============================================================================
+   SCENES 2 & 3 — PERSPECTIVE-PINNED WALL PROJECTIONS (EXACT MATRIX3D HOMOGRAPHY)
+   Real selectable DOM copy projected directly onto empty Source engine walls.
+   ============================================================================ */
+.wall-projection {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  transform-origin: 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 26px;
+  /* Zero floating box card — typography lives right on the Aperture wall */
+  background: transparent;
+  will-change: transform;
+}
+
+.wall-projection--benchmark {
+  width: 540px;
+  height: 310px;
+}
+
+.anchor-copy {
+  position: absolute;
+  z-index: 5;
+}
+
+.anchor-copy--testchamber .wall-title {
+  font-size: clamp(1.9rem, 2.8vw, 2.45rem);
+}
+
+.anchor-copy--testchamber .wall-copy {
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+}
+
+.wall-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: rgba(242, 246, 248, 0.95);
+  text-shadow: 0 2px 16px rgba(6, 10, 14, 0.62);
+}
+
+.wall-copy {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: rgba(214, 224, 231, 0.88);
+  text-shadow: 0 2px 12px rgba(6, 10, 14, 0.72);
+}
+
+.wall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.wall-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #f0f5f7;
+  background: rgba(14, 19, 24, 0.72);
+  border: 1px solid rgba(226, 236, 244, 0.48);
+  border-radius: 2px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.wall-link:hover,
+.wall-link:focus-visible {
+  background: rgba(24, 34, 44, 0.92);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.wall-link--primary {
+  background: #edf3f6;
+  color: #0b1116;
+  border-color: #edf3f6;
+  box-shadow: 0 4px 18px rgba(4, 9, 14, 0.45);
+}
+
+.wall-link--primary:hover,
+.wall-link--primary:focus-visible {
+  background: #ffffff;
+  color: #070b0f;
+  border-color: #ffffff;
+  box-shadow: 0 6px 24px rgba(107, 219, 210, 0.32);
+}
+
+/* ============================================================================
+   SCENE 4 — OBSERVATION ROOM (DARK ROCK FACE + FROSTED WINDOWS)
+   ============================================================================ */
+.stage__scrim--obs {
+  background:
+    radial-gradient(ellipse 36% 52% at 65% 52%, rgba(10, 15, 19, 0.54) 0%, transparent 100%);
+}
+
+.obs-rock-copy {
+  position: absolute;
+  z-index: 5;
+}
+
+.obs-rock-copy .wall-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+}
+
+.obs-rock-copy .wall-copy {
+  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+}
+
+/* ============================================================================
+   SCENE 5 — FINALE: GEODESIC ENRICHMENT SPHERE + CONSOLIDATED DIRECTORY
+   ============================================================================ */
+.scene--finale {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.stage__scrim--finale {
+  background:
+    linear-gradient(to top, rgba(9, 13, 18, 0.94) 0%, rgba(9, 13, 18, 0.72) 42%, rgba(9, 13, 18, 0.14) 76%, transparent 100%);
+}
+
+.finale-shell {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: clamp(20rem, 48vh, 30rem) 1.5rem 2rem;
+}
+
+.finale-panel {
+  width: min(1020px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  background: rgba(13, 18, 24, 0.76);
+  border: 1px solid rgba(190, 208, 222, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.finale-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.finale-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f4f8fa;
+}
+
+.finale-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.96rem;
+  color: #b7c6d2;
+}
+
+.finale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(190, 208, 222, 0.16);
+}
+
+.finale-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid rgba(190, 208, 222, 0.14);
+  background: rgba(18, 25, 32, 0.56);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.finale-grid a:hover,
+.finale-grid a:focus-visible {
+  border-color: rgba(107, 219, 210, 0.62);
+  background: rgba(24, 34, 44, 0.85);
+  outline: none;
+}
+
+.fg-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #f0f5f7;
+}
+
+.fg-desc {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.finale-credits {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(190, 208, 222, 0.12);
+  font-size: 0.8rem;
+  color: #8f9fae;
+}
+
+.finale-credits em {
+  font-style: normal;
+  color: #c2d0db;
+}
+
+.back-top {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #d6e3ec;
+  white-space: nowrap;
+}
+
+.back-top:hover {
+  color: #ffffff;
+}
+
+/* ============================================================================
+   MOBILE & TABLET RESPONSIVE RE-FRAMING (<= 860px)
+   Cleanly un-warps wall projections into crisp full-width copy while reframing
+   each 1080p plate onto its architectural landmark!
+   ============================================================================ */
+.stage__scrim--mobile {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .scene {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .scene--hero {
+    min-height: 100svh;
+  }
+
+  .stage__scrim--mobile {
+    display: block;
+    background: linear-gradient(to top, rgba(9, 13, 18, 0.95) 0%, rgba(9, 13, 18, 0.72) 44%, transparent 78%);
+  }
+
+  .stage__scrim--obs {
+    background: linear-gradient(to top, rgba(9, 13, 18, 0.95) 0%, rgba(9, 13, 18, 0.68) 46%, transparent 78%);
+  }
+
+  .wall-projection,
+  .wall-projection--benchmark,
+  .anchor-copy,
+  .obs-rock-copy {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    padding: 1.5rem 1.25rem 2.2rem;
+    margin-top: auto;
+  }
+
+  .scene--wall .stage,
+  .scene--obs .stage {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .wall-title,
+  .anchor-copy--testchamber .wall-title,
+  .obs-rock-copy .wall-title {
+    font-size: clamp(1.85rem, 7vw, 2.3rem);
+  }
+
+  .wall-copy,
+  .anchor-copy--testchamber .wall-copy,
+  .obs-rock-copy .wall-copy {
+    font-size: 0.95rem;
+    max-width: 48ch;
+  }
+
+  .finale-shell {
+    padding: 9.5rem 1rem 1.25rem;
+  }
+
+  .finale-panel {
+    padding: 1.15rem 1rem;
+  }
+
+  .finale-head {
+    gap: 0.75rem;
+  }
+
+  .finale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+    padding-top: 0.85rem;
+  }
+
+  .finale-grid a {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .finale-credits {
+    margin-top: 0.9rem;
+    padding-top: 0.7rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-overlay {
+    padding: 0 1.2rem 7.8rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.55rem, 11vw, 3.3rem);
+  }
+
+  .hero-nav {
+    gap: 0.55rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
