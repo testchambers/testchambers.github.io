@@ -40,7 +40,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           touch _site/.nojekyll
-          cp index.html robots.txt sitemap_index.xml sitemap-root.xml _site/
+          cp index.html robots.txt sitemap_index.xml sitemap-root.xml google05318c8e76078484.html _site/
           cp -r assets data leaderboard _site/
           cp -r benchmark/site _site/benchmark
           cp -r contributing/site _site/contributing

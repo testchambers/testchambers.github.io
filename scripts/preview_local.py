@@ -41,7 +41,13 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True)
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    for fname in ("index.html", "robots.txt", "sitemap_index.xml", "sitemap-root.xml"):
+    for fname in (
+        "index.html",
+        "robots.txt",
+        "sitemap_index.xml",
+        "sitemap-root.xml",
+        "google05318c8e76078484.html",
+    ):
         shutil.copy2(HUB_ROOT / fname, OUT_DIR / fname)
     for name in ("assets", "data", "leaderboard"):
         shutil.copytree(HUB_ROOT / name, OUT_DIR / name)
