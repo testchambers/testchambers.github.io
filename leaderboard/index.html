@@ -4,24 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leaderboard | TestChambers</title>
-  <meta name="description" content="AI agent scores and human baselines on the TestChambers Portal 2 benchmark.">
+  <meta name="description" content="AI agent scores and ongoing human baselines on the TestChambers Portal 2 benchmark (Suite v1).">
   <link rel="canonical" href="https://testchambers.github.io/leaderboard/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TestChambers">
-  <meta property="og:title" content="Leaderboard — TestChambers">
-  <meta property="og:description" content="AI agent scores and human baselines on the TestChambers Portal 2 benchmark.">
+  <meta property="og:title" content="Leaderboard | TestChambers">
+  <meta property="og:description" content="AI agent scores and ongoing human baselines on the TestChambers Portal 2 benchmark (Suite v1).">
   <meta property="og:url" content="https://testchambers.github.io/leaderboard/">
   <meta property="og:image" content="https://testchambers.github.io/assets/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Leaderboard — TestChambers">
-  <meta name="twitter:description" content="AI agent scores and human baselines on the TestChambers Portal 2 benchmark.">
+  <meta name="twitter:title" content="Leaderboard | TestChambers">
+  <meta name="twitter:description" content="AI agent scores and ongoing human baselines on the TestChambers Portal 2 benchmark (Suite v1).">
   <meta name="twitter:image" content="https://testchambers.github.io/assets/og-home.jpg">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
   <link rel="stylesheet" href="../assets/leaderboard.css">
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "32f723ba8e9147659373b7563e121fc8"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -29,7 +30,7 @@
   <header class="bp-topbar">
     <div class="bp-shell bp-topbar__inner">
       <div class="bp-topbar__left">
-        <a class="bp-home-link" href="../">← Back to home</a>
+        <a class="bp-home-link" href="/">← Back to home</a>
         <span class="bp-sep" aria-hidden="true">/</span>
         <span class="bp-page-name">Leaderboard</span>
       </div>
@@ -52,7 +53,7 @@
         <span class="bp-status-text" id="data-status">Loading…</span>
       </div>
       <p class="bp-lead">
-        Suite details and scoring rules live in the <a href="../benchmark/">Benchmark docs</a>.
+        Suite v1 results across curated Portal 2 chambers. Protocol, bring-your-own-suite guidance, and scoring rules live in the <a href="../benchmark/">Benchmark docs</a>.
       </p>
     </section>
 
@@ -60,34 +61,60 @@
 
     <section class="bp-panel" aria-labelledby="ai-heading">
       <div class="bp-panel__head">
-        <h2 id="ai-heading">AI models</h2>
-        <div class="bp-filters" role="group" aria-label="Filter observation mode">
-          <button class="bp-pill is-active" type="button" data-mode="all">All views</button>
-          <button class="bp-pill" type="button" data-mode="egocentric">First-person</button>
-          <button class="bp-pill" type="button" data-mode="global">Full-room</button>
+        <div>
+          <h2 id="ai-heading">Suite v1: Headline Comparison</h2>
+          <p class="bp-panel__sub" id="ai-subtitle"></p>
         </div>
+        <span class="bp-meta-right" id="ai-protocol-tag"></span>
       </div>
       <div class="bp-table-wrap">
-        <table class="bp-table" id="ai-table">
+        <table class="bp-table bp-table--headline" id="ai-table">
           <thead>
             <tr>
-              <th data-sort="model" class="sortable">Model</th>
-              <th>View</th>
-              <th data-sort="gate" class="num sortable">Warmup (c00)</th>
-              <th data-sort="pass1" class="num sortable is-sorted-desc">pass@1 <span class="th-sub">(95% CI)</span></th>
-              <th data-sort="pass2" class="num sortable">pass@2 <span class="th-sub">(95% CI)</span></th>
-              <th data-sort="turns" class="num sortable">Turns <span class="th-sub">(solved)</span></th>
-              <th data-sort="infra" class="num sortable">Crashes</th>
+              <th data-sort="model" class="sortable"><span class="th-label">System</span><span class="th-break">Model + Harness</span></th>
+              <th class="center"><span class="th-label">Gate</span><span class="th-break">c00</span></th>
+              <th data-sort="scored" class="num sortable is-sorted-desc"><span class="th-label">Scored</span><span class="th-break">c01–c11</span></th>
+              <th data-sort="easy" class="num sortable"><span class="th-label">Easy</span><span class="th-break">(<span data-tex="2">2</span>)</span></th>
+              <th data-sort="medium" class="num sortable"><span class="th-label">Medium</span><span class="th-break">(<span data-tex="4">4</span>)</span></th>
+              <th data-sort="hard_tricky" class="num sortable"><span class="th-label">Hard-Tricky</span><span class="th-break">(<span data-tex="3">3</span>)</span></th>
+              <th data-sort="hard_large" class="num sortable"><span class="th-label">Hard-Large</span><span class="th-break">(<span data-tex="2">2</span>)</span></th>
+              <th data-sort="turns" class="num sortable"><span class="th-label">Med. Turns</span><span class="th-break">solved</span></th>
+              <th data-sort="active" class="num sortable"><span class="th-label">Med. Active</span><span class="th-break">solved</span></th>
+              <th data-sort="tokens" class="num sortable"><span class="th-label">Tokens</span><span class="th-break">cache</span></th>
+              <th class="center"><span class="th-label">Bonus</span><span class="th-break">c12</span></th>
             </tr>
           </thead>
           <tbody id="ai-tbody"></tbody>
         </table>
       </div>
+      <p class="bp-footnote" id="ai-footnote"></p>
+    </section>
+
+    <section class="bp-panel" aria-labelledby="matrix-heading" id="matrix-panel">
+      <div class="bp-panel__head">
+        <div>
+          <h2 id="matrix-heading">Suite v1: Per-Chamber Results</h2>
+          <p class="bp-panel__sub">
+            All <span data-tex="13">13</span> chambers (<span data-tex="1">1</span> Gate + <span data-tex="11">11</span> Scored + <span data-tex="1">1</span> Unscored Bonus): outcome, turns, and active inference time.
+          </p>
+        </div>
+        <span class="bp-meta-right">Egocentric · <span data-tex="k = 1">k = 1</span></span>
+      </div>
+      <div class="bp-table-wrap">
+        <table class="bp-table bp-table--matrix" id="matrix-table">
+          <thead id="matrix-thead"></thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+      <p class="bp-footnote" id="matrix-footnote"></p>
     </section>
 
     <section class="bp-panel" aria-labelledby="human-heading">
       <div class="bp-panel__head">
-        <h2 id="human-heading">Human baseline</h2>
+        <div>
+          <h2 id="human-heading">Human Baseline</h2>
+          <p class="bp-panel__sub" id="human-subtitle">Human studies on Suite v1 are still ongoing via Observation Room.</p>
+        </div>
         <label class="bp-checkbox" id="appendix-toggle-wrap" hidden>
           <input type="checkbox" id="toggle-appendix">
           <span>Include novice players</span>
@@ -99,11 +126,11 @@
             <tr>
               <th>Cohort</th>
               <th class="num">Players</th>
-              <th class="num">Warmup (c00)</th>
-              <th class="num">Solved ≤ 20m</th>
-              <th class="num">Solved ≤ 30m <span class="th-sub">(95% CI)</span></th>
-              <th class="num">Median time</th>
-              <th class="num">Avg. time <span class="th-sub">(30m cap)</span></th>
+              <th class="num">Warmup <span class="th-sub">(c00)</span></th>
+              <th class="num">Solved <span data-tex="\le 20\,\text{m}">≤ 20 m</span></th>
+              <th class="num">Solved <span data-tex="\le 30\,\text{m}">≤ 30 m</span> <span class="th-sub">(<span data-tex="95\%">95%</span> CI)</span></th>
+              <th class="num">Median Time</th>
+              <th class="num">Avg. Time <span class="th-sub">(<span data-tex="30\,\text{m}">30 m</span> cap)</span></th>
             </tr>
           </thead>
           <tbody id="human-tbody"></tbody>
@@ -119,6 +146,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" defer></script>
   <script src="../assets/leaderboard.js" defer></script>
 </body>
 </html>

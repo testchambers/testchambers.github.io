@@ -6,7 +6,7 @@ repo_url = "https://github.com/testchambers"
 repo_name = "testchambers"
 
 nav = [
-  { "← Back to home" = "https://testchambers.github.io/" },
+  { "← Back to home" = "/" },
   { "Overview" = "index.md" },
   { "SourceAutoRecord (C++)" = "sourceautorecord.md" },
   { "ObservationRoom (Mod)" = "observationroom.md" },

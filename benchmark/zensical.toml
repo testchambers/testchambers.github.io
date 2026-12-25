@@ -6,13 +6,21 @@ repo_url = "https://github.com/testchambers"
 repo_name = "testchambers"
 
 nav = [
-  { "← Back to home" = "https://testchambers.github.io/" },
+  { "← Back to home" = "/" },
   { "Overview" = "index.md" },
   { "Suite v1" = "suite.md" },
   { "Metrics & Ablations" = "metrics.md" },
 ]
 
-extra_css = ["stylesheets/aperture.css"]
+extra_css = [
+  "stylesheets/aperture.css",
+  "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+]
+extra_javascript = [
+  "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js",
+  "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js",
+  "javascripts/katex.js",
+]
 
 [project.theme]
 variant = "modern"
@@ -52,6 +60,7 @@ def_list = {}
 footnotes = {}
 md_in_html = {}
 toc.permalink = true
+pymdownx.arithmatex.generic = true
 pymdownx.details = {}
 pymdownx.highlight.anchor_linenums = true
 pymdownx.highlight.line_spans = "__span"

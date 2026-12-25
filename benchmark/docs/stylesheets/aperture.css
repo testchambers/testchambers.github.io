@@ -150,7 +150,7 @@ body {
   filter: brightness(0) invert(0.95);
 }
 
-.md-nav__link[href="https://testchambers.github.io/"] {
+.md-nav__link[href="/"] {
   font-family: var(--bp-display);
   font-size: 0.86rem;
   font-weight: 600;
@@ -162,7 +162,7 @@ body {
   background: var(--bp-surface-alt);
 }
 
-.md-nav__link[href="https://testchambers.github.io/"]:hover {
+.md-nav__link[href="/"]:hover {
   border-color: var(--bp-line-strong);
 }
 
@@ -330,4 +330,8 @@ body {
 .md-typeset .bp-button--secondary:hover {
   border-color: var(--bp-line-strong);
   background: var(--bp-surface-alt);
+}
+
+.md-typeset .katex {
+  font-size: 1.12em;
 }
