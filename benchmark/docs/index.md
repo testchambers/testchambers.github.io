@@ -43,7 +43,7 @@ Because pixel vision and keyboard reflexes are taken off the table, failures poi
 ## Human baseline
 
 !!! note "Human studies are still ongoing"
-    Human baseline data collection on `suite_v1` is **actively underway** via [Observation Room](https://testchambers.github.io/ObservationRoom/). The [Leaderboard](https://testchambers.github.io/leaderboard/) currently publishes our $k = 1$ AI results; human reference cohorts will be added as studies complete. Have Portal 2 on Steam? [Join the human study](https://testchambers.github.io/ObservationRoom/).
+    Human baseline data collection on `suite_v1` is **actively underway** via [Observation Room](https://testchambers.github.io/ObservationRoom/). The [Leaderboard](https://testchambers.github.io/leaderboard/) is currently a work in progress; AI and human reference tables will be published once finalized. Have Portal 2 on Steam? [Join the human study](https://testchambers.github.io/ObservationRoom/).
 
 To ground how hard the curated v1 suite is in practice, we record human playthroughs on the exact same $13$ chambers with [Observation Room](https://testchambers.github.io/ObservationRoom/).
 

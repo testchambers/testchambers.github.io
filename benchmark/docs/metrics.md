@@ -4,9 +4,9 @@
 
 *\* TestChambers is metric-agnostic: if you bring your own map suite, you can define whatever scoring rules fit your task. The v1 reference metrics below are still evolving. If you have ideas or suggestions, please reach out to [@ashutoshbsathe](https://github.com/ashutoshbsathe).*
 
-## Current Suite v1 AI protocol ($k = 1$)
+## Suite v1 AI protocol ($k = 1$)
 
-The results currently published on the [Leaderboard](https://testchambers.github.io/leaderboard/) use a single-trial ($k = 1$) protocol across all $13$ chambers of Suite v1:
+Our single-trial ($k = 1$) evaluation protocol across all $13$ chambers of Suite v1 uses:
 
 - **Fixed protocol:** Egocentric observation (`--obs-mode egocentric`), `medium` thinking/effort, $\text{max\_turns} = 1024$, **$600\,\text{s}$ ($10\,\text{min}$) active inference cap** (`active_llm_s`), $1200\,\text{s}$ hard wall cap, up to $5$ save-state rollbacks, `--allow-give-up` disabled, and a frozen `SKILL.md` across all runs.
 - **System attribution:** Every row is labeled honestly as **System (Model + Harness)** since agent SDKs and tool loops differ across providers.

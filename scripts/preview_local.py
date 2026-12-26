@@ -49,8 +49,12 @@ def main() -> int:
         "google05318c8e76078484.html",
     ):
         shutil.copy2(HUB_ROOT / fname, OUT_DIR / fname)
-    for name in ("assets", "data", "leaderboard"):
+    for name in ("assets", "leaderboard"):
         shutil.copytree(HUB_ROOT / name, OUT_DIR / name)
+    if (HUB_ROOT / "data").exists():
+        shutil.copytree(HUB_ROOT / "data", OUT_DIR / "data")
+    else:
+        (OUT_DIR / "data").mkdir(parents=True, exist_ok=True)
 
     shutil.copytree(bench_site, OUT_DIR / "benchmark")
     shutil.copytree(contrib_site, OUT_DIR / "contributing")

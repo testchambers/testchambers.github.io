@@ -41,7 +41,7 @@ jobs:
           mkdir -p _site
           touch _site/.nojekyll
           cp index.html robots.txt sitemap_index.xml sitemap-root.xml google05318c8e76078484.html _site/
-          cp -r assets data leaderboard _site/
+          cp -r assets leaderboard _site/
           cp -r benchmark/site _site/benchmark
           cp -r contributing/site _site/contributing
       - uses: actions/upload-pages-artifact@v5
